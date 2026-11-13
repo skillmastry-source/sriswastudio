@@ -22,6 +22,8 @@ Jewellery storefront and administration app built with React, Express, Clerk, an
 - This Replit copy is a sandbox for preparing storefront customizations; the live store continues to run on the owner's Hostinger VPS.
 - Editing and previewing public storefront UI does not require Clerk sign-in keys or a copy of production data. Clerk development keys are only needed when a change specifically needs sign-in or protected admin flows tested.
 - Replit preview uses its own development database. Do not assume production records are present or connect this copy to the live store unless explicitly requested.
+- Product SKUs are optional, unique without regard to letter case, and searchable in the storefront and admin catalog. Edit them under Products → Add/Edit Product → Product SKU.
+- The additive SKU migration is `lib/db/drizzle/0009_product_sku.sql`. The existing VPS deployment script applies numbered SQL migrations; no live deployment or production database update has been performed here.
 
 ## Stack
 

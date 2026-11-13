@@ -106,12 +106,13 @@ export default function AdminProductForm() {
           onSuccess: async (created) => {
             await syncImagesAndVariants(created.id);
             queryClient.invalidateQueries({ queryKey: getGetProductQueryKey(Number(id)) });
+            queryClient.invalidateQueries({ queryKey: ["product-by-slug"] });
             queryClient.invalidateQueries({ queryKey: getListProductsQueryKey() });
             queryClient.invalidateQueries({ queryKey: ["admin-products"] });
             toast({ title: "Product updated" });
             setLocation("/admin/products");
           },
-          onError: () => toast({ title: "Failed to save product", variant: "destructive" }),
+          onError: (error) => toast({ title: "Failed to save product", description: error.message, variant: "destructive" }),
         }
       );
     } else {
@@ -125,7 +126,7 @@ export default function AdminProductForm() {
             toast({ title: "Product created" });
             setLocation("/admin/products");
           },
-          onError: () => toast({ title: "Failed to create product", variant: "destructive" }),
+          onError: (error) => toast({ title: "Failed to create product", description: error.message, variant: "destructive" }),
         }
       );
     }

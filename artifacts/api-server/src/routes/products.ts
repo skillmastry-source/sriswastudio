@@ -53,8 +53,9 @@ function normalizeSku(value: unknown): string | null {
 
 function isSkuConflict(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
-  const databaseError = error as { code?: string; constraint?: string };
-  return databaseError.code === "23505" && databaseError.constraint === "products_sku_unique";
+  const databaseError = error as { code?: string; constraint?: string; cause?: unknown };
+  return (databaseError.code === "23505" && databaseError.constraint === "products_sku_unique")
+    || (databaseError.cause !== undefined && isSkuConflict(databaseError.cause));
 }
 
 router.get("/products", async (req, res) => {
@@ -212,6 +213,7 @@ router.post("/products", requireEditor, async (req, res) => {
   } = req.body;
   if (!name || !slug || price == null) return res.status(400).json({ error: "name, slug, price required" });
   if (sku != null && typeof sku !== "string") return res.status(400).json({ error: "sku must be a string or null" });
+  if (typeof sku === "string" && sku.trim().length > 100) return res.status(400).json({ error: "SKU must be 100 characters or fewer." });
   try {
     const [product] = await db
       .insert(productsTable)
@@ -240,6 +242,7 @@ router.patch("/products/:id", requireEditor, async (req, res) => {
   if (categoryId !== undefined) updates.categoryId = categoryId;
   if (sku !== undefined) {
     if (sku !== null && typeof sku !== "string") return res.status(400).json({ error: "sku must be a string or null" });
+    if (typeof sku === "string" && sku.trim().length > 100) return res.status(400).json({ error: "SKU must be 100 characters or fewer." });
     updates.sku = normalizeSku(sku);
   }
   if (isFeatured !== undefined) updates.isFeatured = isFeatured;

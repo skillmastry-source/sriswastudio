@@ -16,6 +16,7 @@ import { useAuth } from "@clerk/react";
 
 interface AdminProduct {
   id: number; name: string; slug: string; price: number; compareAtPrice: number | null;
+  sku: string | null;
   categoryName: string | null; isActive: boolean; isFeatured: boolean;
   stockQuantity: number; lowStockThreshold: number;
   images: { url: string; isPrimary: boolean }[];

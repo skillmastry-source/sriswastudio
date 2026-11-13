@@ -20,12 +20,12 @@ export const HealthCheckResponse = zod.object({
  * @summary List all categories
  */
 export const ListCategoriesResponseItem = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
-  "productCount": zod.int().optional()
+  "productCount": zod.number().int().optional()
 })
 export const ListCategoriesResponse = zod.array(ListCategoriesResponseItem)
 
@@ -41,12 +41,12 @@ export const CreateCategoryBody = zod.object({
 })
 
 export const CreateCategoryResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
-  "productCount": zod.int().optional()
+  "productCount": zod.number().int().optional()
 })
 
 
@@ -58,12 +58,12 @@ export const GetCategoryParams = zod.object({
 })
 
 export const GetCategoryResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
-  "productCount": zod.int().optional()
+  "productCount": zod.number().int().optional()
 })
 
 
@@ -82,12 +82,12 @@ export const UpdateCategoryBody = zod.object({
 })
 
 export const UpdateCategoryResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
-  "productCount": zod.int().optional()
+  "productCount": zod.number().int().optional()
 })
 
 
@@ -117,37 +117,37 @@ export const ListProductsQueryParams = zod.object({
 
 export const ListProductsResponse = zod.object({
   "products": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "sku": zod.string().nullable(),
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullable(),
+  "categoryId": zod.number().int().nullable(),
   "categoryName": zod.string().nullish(),
   "isFeatured": zod.boolean(),
   "isActive": zod.boolean(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional(),
   "images": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })),
   "variants": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "name": zod.string(),
   "value": zod.string(),
   "priceModifier": zod.number(),
-  "stockQuantity": zod.int()
+  "stockQuantity": zod.number().int()
 })),
   "createdAt": zod.string().optional()
 })),
-  "total": zod.int()
+  "total": zod.number().int()
 })
 
 
@@ -165,41 +165,41 @@ export const CreateProductBody = zod.object({
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullish(),
+  "categoryId": zod.number().int().nullish(),
   "isFeatured": zod.boolean().optional(),
   "isActive": zod.boolean().optional(),
-  "stockQuantity": zod.int().optional(),
-  "lowStockThreshold": zod.int().optional()
+  "stockQuantity": zod.number().int().optional(),
+  "lowStockThreshold": zod.number().int().optional()
 })
 
 export const CreateProductResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "sku": zod.string().nullable(),
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullable(),
+  "categoryId": zod.number().int().nullable(),
   "categoryName": zod.string().nullish(),
   "isFeatured": zod.boolean(),
   "isActive": zod.boolean(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional(),
   "images": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })),
   "variants": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "name": zod.string(),
   "value": zod.string(),
   "priceModifier": zod.number(),
-  "stockQuantity": zod.int()
+  "stockQuantity": zod.number().int()
 })),
   "createdAt": zod.string().optional()
 })
@@ -213,33 +213,33 @@ export const GetFeaturedProductsQueryParams = zod.object({
 })
 
 export const GetFeaturedProductsResponseItem = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "sku": zod.string().nullable(),
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullable(),
+  "categoryId": zod.number().int().nullable(),
   "categoryName": zod.string().nullish(),
   "isFeatured": zod.boolean(),
   "isActive": zod.boolean(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional(),
   "images": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })),
   "variants": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "name": zod.string(),
   "value": zod.string(),
   "priceModifier": zod.number(),
-  "stockQuantity": zod.int()
+  "stockQuantity": zod.number().int()
 })),
   "createdAt": zod.string().optional()
 })
@@ -254,33 +254,33 @@ export const GetProductParams = zod.object({
 })
 
 export const GetProductResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "sku": zod.string().nullable(),
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullable(),
+  "categoryId": zod.number().int().nullable(),
   "categoryName": zod.string().nullish(),
   "isFeatured": zod.boolean(),
   "isActive": zod.boolean(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional(),
   "images": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })),
   "variants": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "name": zod.string(),
   "value": zod.string(),
   "priceModifier": zod.number(),
-  "stockQuantity": zod.int()
+  "stockQuantity": zod.number().int()
 })),
   "createdAt": zod.string().optional()
 })
@@ -304,41 +304,41 @@ export const UpdateProductBody = zod.object({
   "description": zod.string().optional(),
   "price": zod.number().optional(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullish(),
+  "categoryId": zod.number().int().nullish(),
   "isFeatured": zod.boolean().optional(),
   "isActive": zod.boolean().optional(),
-  "stockQuantity": zod.int().optional(),
-  "lowStockThreshold": zod.int().optional()
+  "stockQuantity": zod.number().int().optional(),
+  "lowStockThreshold": zod.number().int().optional()
 })
 
 export const UpdateProductResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "name": zod.string(),
   "slug": zod.string(),
   "sku": zod.string().nullable(),
   "description": zod.string(),
   "price": zod.number(),
   "compareAtPrice": zod.number().nullish(),
-  "categoryId": zod.int().nullable(),
+  "categoryId": zod.number().int().nullable(),
   "categoryName": zod.string().nullish(),
   "isFeatured": zod.boolean(),
   "isActive": zod.boolean(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional(),
   "images": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })),
   "variants": zod.array(zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "name": zod.string(),
   "value": zod.string(),
   "priceModifier": zod.number(),
-  "stockQuantity": zod.int()
+  "stockQuantity": zod.number().int()
 })),
   "createdAt": zod.string().optional()
 })
@@ -364,15 +364,15 @@ export const AddProductImageParams = zod.object({
 export const AddProductImageBody = zod.object({
   "url": zod.string(),
   "isPrimary": zod.boolean().optional(),
-  "displayOrder": zod.int().optional()
+  "displayOrder": zod.number().int().optional()
 })
 
 export const AddProductImageResponse = zod.object({
-  "id": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "productId": zod.number().int(),
   "url": zod.string(),
   "isPrimary": zod.boolean(),
-  "displayOrder": zod.int()
+  "displayOrder": zod.number().int()
 })
 
 
@@ -384,9 +384,9 @@ export const GetProductInventoryParams = zod.object({
 })
 
 export const GetProductInventoryResponse = zod.object({
-  "productId": zod.int(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int()
+  "productId": zod.number().int(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int()
 })
 
 
@@ -398,14 +398,14 @@ export const UpdateProductInventoryParams = zod.object({
 })
 
 export const UpdateProductInventoryBody = zod.object({
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int().optional()
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int().optional()
 })
 
 export const UpdateProductInventoryResponse = zod.object({
-  "productId": zod.int(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int()
+  "productId": zod.number().int(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int()
 })
 
 
@@ -419,20 +419,20 @@ export const GetCartQueryParams = zod.object({
 export const GetCartResponse = zod.object({
   "sessionId": zod.string(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "sessionId": zod.string(),
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
   "price": zod.number(),
-  "quantity": zod.int(),
-  "stockQuantity": zod.int().describe('Total stock units available for this product'),
-  "maxQuantity": zod.int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
+  "quantity": zod.number().int(),
+  "stockQuantity": zod.number().int().describe('Total stock units available for this product'),
+  "maxQuantity": zod.number().int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
   "imageUrl": zod.string().nullable(),
-  "variantId": zod.int().nullish(),
+  "variantId": zod.number().int().nullish(),
   "variantLabel": zod.string().nullish()
 })),
   "total": zod.number(),
-  "itemCount": zod.int()
+  "itemCount": zod.number().int()
 })
 
 
@@ -441,28 +441,28 @@ export const GetCartResponse = zod.object({
  */
 export const AddToCartBody = zod.object({
   "sessionId": zod.string(),
-  "productId": zod.int(),
-  "quantity": zod.int(),
-  "variantId": zod.int().nullish()
+  "productId": zod.number().int(),
+  "quantity": zod.number().int(),
+  "variantId": zod.number().int().nullish()
 })
 
 export const AddToCartResponse = zod.object({
   "sessionId": zod.string(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "sessionId": zod.string(),
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
   "price": zod.number(),
-  "quantity": zod.int(),
-  "stockQuantity": zod.int().describe('Total stock units available for this product'),
-  "maxQuantity": zod.int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
+  "quantity": zod.number().int(),
+  "stockQuantity": zod.number().int().describe('Total stock units available for this product'),
+  "maxQuantity": zod.number().int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
   "imageUrl": zod.string().nullable(),
-  "variantId": zod.int().nullish(),
+  "variantId": zod.number().int().nullish(),
   "variantLabel": zod.string().nullish()
 })),
   "total": zod.number(),
-  "itemCount": zod.int()
+  "itemCount": zod.number().int()
 })
 
 
@@ -474,26 +474,26 @@ export const UpdateCartItemParams = zod.object({
 })
 
 export const UpdateCartItemBody = zod.object({
-  "quantity": zod.int()
+  "quantity": zod.number().int()
 })
 
 export const UpdateCartItemResponse = zod.object({
   "sessionId": zod.string(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "sessionId": zod.string(),
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
   "price": zod.number(),
-  "quantity": zod.int(),
-  "stockQuantity": zod.int().describe('Total stock units available for this product'),
-  "maxQuantity": zod.int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
+  "quantity": zod.number().int(),
+  "stockQuantity": zod.number().int().describe('Total stock units available for this product'),
+  "maxQuantity": zod.number().int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
   "imageUrl": zod.string().nullable(),
-  "variantId": zod.int().nullish(),
+  "variantId": zod.number().int().nullish(),
   "variantLabel": zod.string().nullish()
 })),
   "total": zod.number(),
-  "itemCount": zod.int()
+  "itemCount": zod.number().int()
 })
 
 
@@ -507,20 +507,20 @@ export const RemoveCartItemParams = zod.object({
 export const RemoveCartItemResponse = zod.object({
   "sessionId": zod.string(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "sessionId": zod.string(),
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
   "price": zod.number(),
-  "quantity": zod.int(),
-  "stockQuantity": zod.int().describe('Total stock units available for this product'),
-  "maxQuantity": zod.int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
+  "quantity": zod.number().int(),
+  "stockQuantity": zod.number().int().describe('Total stock units available for this product'),
+  "maxQuantity": zod.number().int().describe('Maximum quantity allowed for this specific cart line, accounting for other variant lines of the same product already in the cart'),
   "imageUrl": zod.string().nullable(),
-  "variantId": zod.int().nullish(),
+  "variantId": zod.number().int().nullish(),
   "variantLabel": zod.string().nullish()
 })),
   "total": zod.number(),
-  "itemCount": zod.int()
+  "itemCount": zod.number().int()
 })
 
 
@@ -551,7 +551,7 @@ export const CreateOrderBody = zod.object({
 })
 
 export const CreateOrderResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -563,11 +563,11 @@ export const CreateOrderResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -594,7 +594,7 @@ export const ListOrdersQueryParams = zod.object({
 
 export const ListOrdersResponse = zod.object({
   "orders": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -606,11 +606,11 @@ export const ListOrdersResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -622,7 +622,7 @@ export const ListOrdersResponse = zod.object({
   "createdAt": zod.string(),
   "updatedAt": zod.string().optional()
 })),
-  "total": zod.int()
+  "total": zod.number().int()
 })
 
 
@@ -635,7 +635,7 @@ export const TrackOrderQueryParams = zod.object({
 })
 
 export const TrackOrderResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -647,11 +647,11 @@ export const TrackOrderResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -673,7 +673,7 @@ export const GetOrderParams = zod.object({
 })
 
 export const GetOrderResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -685,11 +685,11 @@ export const GetOrderResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -715,7 +715,7 @@ export const UpdateOrderStatusBody = zod.object({
 })
 
 export const UpdateOrderStatusResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -727,11 +727,11 @@ export const UpdateOrderStatusResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -749,13 +749,13 @@ export const UpdateOrderStatusResponse = zod.object({
  * @summary Admin dashboard summary
  */
 export const GetAdminDashboardResponse = zod.object({
-  "todayOrders": zod.int(),
+  "todayOrders": zod.number().int(),
   "todayRevenue": zod.number(),
-  "totalOrders": zod.int(),
+  "totalOrders": zod.number().int(),
   "totalRevenue": zod.number(),
-  "lowStockCount": zod.int(),
+  "lowStockCount": zod.number().int(),
   "recentOrders": zod.array(zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "orderNumber": zod.string(),
   "status": zod.enum(['pending', 'processing', 'shipped', 'delivered', 'cancelled']),
   "customerName": zod.string(),
@@ -767,11 +767,11 @@ export const GetAdminDashboardResponse = zod.object({
   "pincode": zod.string().optional(),
   "notes": zod.string().nullish(),
   "items": zod.array(zod.object({
-  "id": zod.int(),
-  "orderId": zod.int(),
-  "productId": zod.int(),
+  "id": zod.number().int(),
+  "orderId": zod.number().int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "quantity": zod.int(),
+  "quantity": zod.number().int(),
   "price": zod.number(),
   "imageUrl": zod.string().nullable(),
   "variantLabel": zod.string().nullish()
@@ -785,7 +785,7 @@ export const GetAdminDashboardResponse = zod.object({
 })),
   "ordersByStatus": zod.array(zod.object({
   "status": zod.string(),
-  "count": zod.int()
+  "count": zod.number().int()
 }))
 })
 
@@ -794,10 +794,10 @@ export const GetAdminDashboardResponse = zod.object({
  * @summary Products with stock below threshold
  */
 export const GetLowStockProductsResponseItem = zod.object({
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int()
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int()
 })
 export const GetLowStockProductsResponse = zod.array(GetLowStockProductsResponseItem)
 
@@ -806,10 +806,10 @@ export const GetLowStockProductsResponse = zod.array(GetLowStockProductsResponse
  * @summary Full inventory list (admin)
  */
 export const ListInventoryResponseItem = zod.object({
-  "productId": zod.int(),
+  "productId": zod.number().int(),
   "productName": zod.string(),
-  "stockQuantity": zod.int(),
-  "lowStockThreshold": zod.int(),
+  "stockQuantity": zod.number().int(),
+  "lowStockThreshold": zod.number().int(),
   "isLowStock": zod.boolean()
 })
 export const ListInventoryResponse = zod.array(ListInventoryResponseItem)
@@ -819,7 +819,7 @@ export const ListInventoryResponse = zod.array(ListInventoryResponseItem)
  * @summary Get store settings
  */
 export const GetSettingsResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "storeName": zod.string(),
   "adminWhatsapp": zod.string(),
   "newOrderTemplate": zod.string().optional(),
@@ -838,7 +838,7 @@ export const UpdateSettingsBody = zod.object({
 })
 
 export const UpdateSettingsResponse = zod.object({
-  "id": zod.int(),
+  "id": zod.number().int(),
   "storeName": zod.string(),
   "adminWhatsapp": zod.string(),
   "newOrderTemplate": zod.string().optional(),
@@ -851,7 +851,7 @@ export const UpdateSettingsResponse = zod.object({
  */
 export const RequestUploadUrlBody = zod.object({
   "name": zod.string(),
-  "size": zod.int(),
+  "size": zod.number().int(),
   "contentType": zod.string()
 })
 

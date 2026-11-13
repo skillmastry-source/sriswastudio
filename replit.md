@@ -1,15 +1,21 @@
-# [Project name]
+# Sriswa Studio Store
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Jewellery storefront and administration app built with React, Express, Clerk, and PostgreSQL.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Install dependencies with `pnpm install --frozen-lockfile`.
+- Start the managed `artifacts/store: web` workflow for the storefront at `/`.
+- Start the managed `artifacts/api-server: API Server` workflow for API routes at `/api` (port 8080).
+- Use the managed workflows rather than running dev commands directly: they supply the service ports and routing configuration.
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required secrets: `DATABASE_URL`, `CLERK_SECRET_KEY`, `VITE_CLERK_PUBLISHABLE_KEY`.
+- This copy uses the owner's existing external Clerk account, not a newly provisioned tenant. For Replit Preview, use a matching development key pair from that Clerk application's Development environment. Live keys restricted to `sriswastudio.com` reject the preview origin.
+- The imported Replit development database was empty; the existing Drizzle schema was applied without importing production records or inserting sample products.
+- `pnpm --filter @workspace/api-server test` — run the API test suite.
 
 ## Stack
 

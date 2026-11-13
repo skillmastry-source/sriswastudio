@@ -31,6 +31,7 @@ interface Product {
   id: number;
   name: string;
   slug: string;
+  sku: string | null;
   description: string;
   price: number;
   compareAtPrice: number | null;
@@ -237,6 +238,11 @@ export default function ProductDetail() {
           {/* Details */}
           <div className="flex flex-col">
             <h1 className="text-4xl font-serif font-bold text-foreground mb-2">{product.name}</h1>
+            {product.sku && (
+              <p className="text-sm text-muted-foreground mb-4">
+                Product code: <span className="font-mono">{product.sku}</span>
+              </p>
+            )}
 
             <div className="flex items-center gap-3 mb-6">
               <span className="text-2xl font-medium" style={{ color: BRAND }}>₹{effectivePrice}</span>

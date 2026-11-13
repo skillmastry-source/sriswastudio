@@ -247,7 +247,7 @@ export function Navbar() {
                 ref={searchInputRef}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products…"
+                placeholder="Search by product name or SKU…"
                 className="flex-1 border-0 shadow-none focus-visible:ring-0 text-base"
                 onKeyDown={(e) => {
                   if (e.key === "Escape") { setSearchOpen(false); setSearchQuery(""); }

@@ -6,7 +6,7 @@ import {
   productVariantsTable,
   categoriesTable,
 } from "@workspace/db";
-import { eq, ilike, and, gte, lte, desc, asc, sql } from "drizzle-orm";
+import { eq, ilike, and, gte, lte, desc, asc, sql, or } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { requireEditor } from "../middlewares/requireEditor";
 import { getAuth } from "@clerk/express";
@@ -46,6 +46,17 @@ function qval(v: unknown): string | null {
   return String(v);
 }
 
+function normalizeSku(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  return value.trim() || null;
+}
+
+function isSkuConflict(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const databaseError = error as { code?: string; constraint?: string };
+  return databaseError.code === "23505" && databaseError.constraint === "products_sku_unique";
+}
+
 router.get("/products", async (req, res) => {
   const { categoryId, search: rawSearch, minPrice: rawMin, maxPrice: rawMax, sortBy, featured, limit = 20, offset = 0 } = req.query;
 
@@ -59,7 +70,12 @@ router.get("/products", async (req, res) => {
   if (featured === "true") conditions.push(eq(productsTable.isFeatured, true));
   if (minPrice) conditions.push(gte(productsTable.price, minPrice));
   if (maxPrice) conditions.push(lte(productsTable.price, maxPrice));
-  if (search) conditions.push(ilike(productsTable.name, `%${search}%`));
+  if (search) {
+    conditions.push(or(
+      ilike(productsTable.name, `%${search}%`),
+      ilike(productsTable.sku, `%${search}%`),
+    )!);
+  }
 
   const orderMap: Record<string, ReturnType<typeof asc>> = {
     price_asc: asc(productsTable.price),
@@ -114,7 +130,12 @@ router.get("/admin/products", requireEditor, async (req, res) => {
   const categoryId = qval(rawCategoryId);
 
   const conditions: ReturnType<typeof eq>[] = [];
-  if (search) conditions.push(ilike(productsTable.name, `%${search}%`));
+  if (search) {
+    conditions.push(or(
+      ilike(productsTable.name, `%${search}%`),
+      ilike(productsTable.sku, `%${search}%`),
+    )!);
+  }
   if (categoryId && !isNaN(Number(categoryId)))
     conditions.push(eq(productsTable.categoryId, Number(categoryId)));
   if (status === "active") conditions.push(eq(productsTable.isActive, true));
@@ -187,23 +208,29 @@ router.get("/products/:id", async (req, res) => {
 router.post("/products", requireEditor, async (req, res) => {
   const {
     name, slug, description, price, compareAtPrice, categoryId,
-    isFeatured = false, isActive = true, stockQuantity = 0, lowStockThreshold = 5,
+    sku, isFeatured = false, isActive = true, stockQuantity = 0, lowStockThreshold = 5,
   } = req.body;
   if (!name || !slug || price == null) return res.status(400).json({ error: "name, slug, price required" });
-  const [product] = await db
-    .insert(productsTable)
-    .values({
-      name, slug, description: description ?? "", price: String(price),
-      compareAtPrice: compareAtPrice ? String(compareAtPrice) : null,
-      categoryId: categoryId ?? null, isFeatured, isActive, stockQuantity, lowStockThreshold,
-    })
-    .returning();
-  return res.status(201).json(await buildProductResponse(product));
+  if (sku != null && typeof sku !== "string") return res.status(400).json({ error: "sku must be a string or null" });
+  try {
+    const [product] = await db
+      .insert(productsTable)
+      .values({
+        name, slug, sku: normalizeSku(sku), description: description ?? "", price: String(price),
+        compareAtPrice: compareAtPrice ? String(compareAtPrice) : null,
+        categoryId: categoryId ?? null, isFeatured, isActive, stockQuantity, lowStockThreshold,
+      })
+      .returning();
+    return res.status(201).json(await buildProductResponse(product));
+  } catch (error) {
+    if (isSkuConflict(error)) return res.status(409).json({ error: "That SKU is already assigned to another product." });
+    throw error;
+  }
 });
 
 router.patch("/products/:id", requireEditor, async (req, res) => {
   const id = Number(req.params.id);
-  const { name, slug, description, price, compareAtPrice, categoryId, isFeatured, isActive, stockQuantity, lowStockThreshold } = req.body;
+  const { name, slug, description, price, compareAtPrice, categoryId, sku, isFeatured, isActive, stockQuantity, lowStockThreshold } = req.body;
   const updates: Record<string, unknown> = { updatedAt: new Date() };
   if (name !== undefined) updates.name = name;
   if (slug !== undefined) updates.slug = slug;
@@ -211,13 +238,22 @@ router.patch("/products/:id", requireEditor, async (req, res) => {
   if (price !== undefined) updates.price = String(price);
   if (compareAtPrice !== undefined) updates.compareAtPrice = compareAtPrice ? String(compareAtPrice) : null;
   if (categoryId !== undefined) updates.categoryId = categoryId;
+  if (sku !== undefined) {
+    if (sku !== null && typeof sku !== "string") return res.status(400).json({ error: "sku must be a string or null" });
+    updates.sku = normalizeSku(sku);
+  }
   if (isFeatured !== undefined) updates.isFeatured = isFeatured;
   if (isActive !== undefined) updates.isActive = isActive;
   if (stockQuantity !== undefined) updates.stockQuantity = stockQuantity;
   if (lowStockThreshold !== undefined) updates.lowStockThreshold = lowStockThreshold;
-  const [product] = await db.update(productsTable).set(updates).where(eq(productsTable.id, id)).returning();
-  if (!product) return res.status(404).json({ error: "Not found" });
-  return res.json(await buildProductResponse(product));
+  try {
+    const [product] = await db.update(productsTable).set(updates).where(eq(productsTable.id, id)).returning();
+    if (!product) return res.status(404).json({ error: "Not found" });
+    return res.json(await buildProductResponse(product));
+  } catch (error) {
+    if (isSkuConflict(error)) return res.status(409).json({ error: "That SKU is already assigned to another product." });
+    throw error;
+  }
 });
 
 router.delete("/products/:id", requireEditor, async (req, res) => {

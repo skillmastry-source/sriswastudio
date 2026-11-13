@@ -113,7 +113,7 @@ export default function AdminProducts() {
             <div className="relative flex-1 min-w-[200px] max-w-xs">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search products..."
+                placeholder="Search by name or SKU..."
                 className="pl-8"
                 value={search}
                 onChange={(e) => handleFilterChange(() => setSearch(e.target.value))}
@@ -232,6 +232,11 @@ export default function AdminProducts() {
                   </TableCell>
                   <TableCell className="font-medium max-w-[200px] truncate">
                     {product.name}
+                    {product.sku && (
+                      <span className="block text-xs font-mono font-normal text-muted-foreground">
+                        SKU: {product.sku}
+                      </span>
+                    )}
                     {product.isFeatured && (
                       <span className="ml-2 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-medium">
                         Featured

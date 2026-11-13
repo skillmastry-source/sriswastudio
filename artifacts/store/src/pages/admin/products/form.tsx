@@ -24,6 +24,7 @@ import { useAuth } from "@clerk/react";
 const productSchema = z.object({
   name: z.string().min(2, "Name is required"),
   slug: z.string().min(2, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase, numbers and hyphens only"),
+  sku: z.string().max(100, "SKU must be 100 characters or fewer").nullable().optional(),
   description: z.string().min(10, "Description is required"),
   price: z.coerce.number().positive("Price must be positive"),
   compareAtPrice: z.coerce.number().optional().nullable(),
@@ -58,7 +59,7 @@ export default function AdminProductForm() {
   const form = useForm<z.infer<typeof productSchema>>({
     resolver: zodResolver(productSchema),
     defaultValues: {
-      name: "", slug: "", description: "", price: 0, compareAtPrice: null,
+      name: "", slug: "", sku: "", description: "", price: 0, compareAtPrice: null,
       categoryId: null, stockQuantity: 0, isActive: true, isFeatured: false,
     },
   });
@@ -74,7 +75,7 @@ export default function AdminProductForm() {
   useEffect(() => {
     if (product && isEdit && !initRef.current) {
       form.reset({
-        name: product.name, slug: product.slug, description: product.description,
+        name: product.name, slug: product.slug, sku: product.sku ?? "", description: product.description,
         price: product.price, compareAtPrice: product.compareAtPrice,
         categoryId: product.categoryId, stockQuantity: product.stockQuantity,
         isActive: product.isActive, isFeatured: product.isFeatured,
@@ -97,7 +98,7 @@ export default function AdminProductForm() {
   const updateProduct = useUpdateProduct();
 
   const onSubmit = async (data: z.infer<typeof productSchema>) => {
-    const payload = { ...data };
+    const payload = { ...data, sku: data.sku?.trim() || null };
     if (isEdit) {
       updateProduct.mutate(
         { id: Number(id), data: payload },
@@ -225,6 +226,23 @@ export default function AdminProductForm() {
                   <FormItem>
                     <FormLabel>URL Slug *</FormLabel>
                     <FormControl><Input placeholder="classic-gold-hoop" {...field} className="font-mono text-sm" /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+
+                <FormField control={form.control} name="sku" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Product SKU</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="e.g. SRI-NEC-001"
+                        maxLength={100}
+                        value={field.value ?? ""}
+                        onChange={field.onChange}
+                        className="font-mono text-sm"
+                      />
+                    </FormControl>
+                    <FormDescription>Optional code customers can use to find this product.</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )} />

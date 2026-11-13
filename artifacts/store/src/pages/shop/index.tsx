@@ -4,7 +4,7 @@ import { useListProducts, getListProductsQueryKey, useListCategories, getListCat
 import { Link } from "wouter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Sparkles, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
@@ -26,6 +26,11 @@ export default function Shop() {
   const [maxPrice, setMaxPrice] = useState<string>("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setSearch(searchParams.get("search") ?? "");
+    setPage(1);
+  }, [searchStr]);
 
   const PAGE_SIZE = 24;
 
@@ -87,7 +92,7 @@ export default function Shop() {
       <div>
         <p className="text-[10px] tracking-[0.25em] uppercase font-semibold mb-3 text-gray-500">Search</p>
         <Input
-          placeholder="Search products..."
+          placeholder="Search by product name or SKU..."
           value={search}
           onChange={(e) => setSearchReset(e.target.value)}
           className="rounded-none border-gray-200 focus-visible:ring-0 focus-visible:border-[#9B0F5F] text-sm"

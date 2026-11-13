@@ -17,6 +17,12 @@ Jewellery storefront and administration app built with React, Express, Clerk, an
 - The imported Replit development database was empty; the existing Drizzle schema was applied without importing production records or inserting sample products.
 - `pnpm --filter @workspace/api-server test` — run the API test suite.
 
+## Customization workflow
+
+- This Replit copy is a sandbox for preparing storefront customizations; the live store continues to run on the owner's Hostinger VPS.
+- Editing and previewing public storefront UI does not require Clerk sign-in keys or a copy of production data. Clerk development keys are only needed when a change specifically needs sign-in or protected admin flows tested.
+- Replit preview uses its own development database. Do not assume production records are present or connect this copy to the live store unless explicitly requested.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
